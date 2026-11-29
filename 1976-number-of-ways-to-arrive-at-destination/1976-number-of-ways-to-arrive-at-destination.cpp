@@ -20,8 +20,8 @@ public:
     while(!qu.empty()){
         auto [cost , node] = qu.top();
         qu.pop();
-        // if(dis[node]<cost)
-        // continue;
+        if(dis[node]<cost)
+        continue;
         for(auto [acost , ad]: adj[node]){
             ll newcost = acost + cost;
             if(dis[ad]>newcost){
