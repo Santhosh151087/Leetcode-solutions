@@ -14,6 +14,7 @@ public:
         return false;
         if(step[rootx] < step[rooty])
         swap(rootx , rooty);
+         step[rootx] += step[rooty]; 
         parent[rooty] = rootx;
         return true;
     }
@@ -32,7 +33,7 @@ public:
                 merge(rootx , rooty);
             }
         }
-        set<int> st;
+        unordered_set<int> st;
         for(int i=0;i<N;i++){
             st.insert(find(parent[i]));
         }
