@@ -8,7 +8,7 @@ public:
         for(auto oper : operations){
             int ind = mp[oper[0]];
             nums[ind] = oper[1];
-            mp.erase(oper[0]);
+            // mp.erase(oper[0]);
             mp[oper[1]] = ind;
         }
         return nums;
