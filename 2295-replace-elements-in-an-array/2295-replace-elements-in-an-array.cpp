@@ -1,7 +1,7 @@
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
-        map<int , int> mp;
+        vector<int> mp(1e6+1);
         for(int i=0;i<nums.size();i++){
             mp[nums[i]] = i;
         }
