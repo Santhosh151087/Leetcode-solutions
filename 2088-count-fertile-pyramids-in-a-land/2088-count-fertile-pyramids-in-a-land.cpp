@@ -15,7 +15,7 @@ public:
             int nc = col + dd[i][1];
             int cur = down(grid, nr, nc, R, C);
             if (cur == 0)
-                return 1;
+                return downdp[row][col]=1;
             minn = min(minn, cur);
         }
         return downdp[row][col]=minn + 1;
@@ -31,7 +31,7 @@ public:
             int nc = col + ud[i][1];
             int cur = up(grid, nr, nc, R, C);
             if (cur == 0)
-                return 1;
+                return updp[row][col]=1;
             minn = min(minn, cur);
         }
         return updp[row][col]=minn + 1;
