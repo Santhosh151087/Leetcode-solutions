@@ -9,18 +9,18 @@ public:
 
         bool ans = false;
         if (diff <= 0 && i2<s2.size()&& isdigit(s2[i2])) {
-
+            int num = 0;
             for (int cnt = 0; i2 + cnt < s2.size() && isdigit(s2[i2 + cnt]);
                  cnt++) {
-                int num = stoi(s2.substr(i2, cnt + 1));
+                num=num*10 +(s2[i2+cnt]-'0');
                 ans = ans || solve(s1, s2, i1, i2 + cnt + 1, diff + num);
             }
 
         } else if (diff >= 0 && i1<s1.size()&& isdigit(s1[i1])) {
-
+            int num = 0;
             for (int cnt = 0; i1 + cnt < s1.size() && isdigit(s1[i1 + cnt]);
                  cnt++) {
-                int num = stoi(s1.substr(i1, cnt + 1));
+                num = num*10 +(s1[i1+cnt]-'0');
                 ans = ans || solve(s1, s2, i1 + cnt + 1, i2, diff - num);
             }
 
