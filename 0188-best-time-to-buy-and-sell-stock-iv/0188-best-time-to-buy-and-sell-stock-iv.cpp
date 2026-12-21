@@ -16,8 +16,18 @@ public:
     }
     int maxProfit(int k, vector<int>& prices) {
         int N = prices.size();
-        dp.assign(N ,vector<int> (k*2 , -1));
-         solve(prices ,0, 0 , k);
+        dp.assign(N+1 ,vector<int> (k*2+1 ,0));
+        // dp.assign(N ,vector<int> (k*2 ,0));
+        //  solve(prices ,0, 0 , k);
+        for(int ind=N-1;ind>=0;ind--){
+            for(int trans=0;trans<k*2;trans++){
+                if(trans%2==0){
+                    dp[ind][trans] = max(-prices[ind] + dp[ind+1][trans+1] , dp[ind+1][trans]);
+                }
+                else{
+                     dp[ind][trans] = max(prices[ind] + dp[ind+1][trans+1] , dp[ind+1][trans]);
+            }
+        }}
         return dp[0][0];
     }
 };
