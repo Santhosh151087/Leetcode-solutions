@@ -20,8 +20,22 @@ public:
     }
     int maxProfit(vector<int>& prices) {
         int N = prices.size();
-        dp.assign(N+1 , vector<int>(3 , -1));
-         solve(prices , 0 , 0);
+        dp.assign(N+1 , vector<int>(3 , 0));
+         for(int ind=N-1;ind>=0;ind--){
+            for(int state=0;state<3;state++){
+                int ans = 0;
+                if(state==0){
+                    ans = max(-prices[ind]+ dp[ind+1][state+1] , dp[ind+1][state]);
+                }
+                else if(state==1){
+                    ans = max(prices[ind] + dp[ind+1][state+1] , dp[ind+1][state]);
+                }
+                else{
+                    ans = dp[ind+1][0];
+                }
+                dp[ind][state]= ans;
+            }
+         }
         return dp[0][0];
     }
 };
