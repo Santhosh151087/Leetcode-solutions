@@ -14,7 +14,18 @@ public:
         }       
     }
     int maxProfit(vector<int>& prices, int fee) {
-        dp.resize(prices.size() , vector<int> (2 , -1));
-        return solve(prices , fee , 0 , 0);
+        int N = prices.size();
+        dp.resize(N+1, vector<int> (2 , 0));
+        for(int ind = N-1;ind>=0;ind--){
+            for(int buy = 0;buy<2;buy++){
+                if(buy==0){
+                    dp[ind][buy] = max(-prices[ind] + dp[ind+1][buy+1] , dp[ind+1][buy]);
+                }
+                else{
+                    dp[ind][buy] = max(prices[ind]-fee + dp[ind+1][buy-1] , dp[ind+1][buy]);
+                }
+            }
+        }
+        return dp[0][0];
     }
 };
