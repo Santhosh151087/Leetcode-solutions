@@ -1,34 +1,22 @@
 class Solution {
 public:
-    // vector<int> list;
-    vector<vector<int>> dp;
-    int solve(vector<int>& coins, int amount, int index) {
-        if (amount == 0) {
-
-            return 1;
+    int solve(vector<int> & coins , int amount , int ind , vector<vector<int>> & dp) {
+        if(amount ==0)
+        return 1;
+        if(ind ==-1)
+        return 0;
+        if(dp[ind][amount]!=-1)
+        return dp[ind][amount];
+        int p = 0;
+        if(coins[ind]<=amount){
+            p = solve(coins , amount - coins[ind] , ind ,dp);
         }
-
-        if (amount < 0)
-            return 0;
-        if(dp[amount][index]!=-1)
-        return dp[amount][index];
-        int count = 0;
-        for (int i = index; i < coins.size(); i++) {
-            if (amount >= coins[i]) {
-                // list.push_back(coins[i]);
-                count += solve(coins, amount - coins[i], i);
-                // list.pop_back();
-
-            }
-
-            else
-                break;
-        }
-        return dp[amount][index]=count;
+        int np = solve(coins , amount , ind-1 , dp);
+        return dp[ind][amount]=p + np;
     }
     int change(int amount, vector<int>& coins) {
-        sort(coins.begin(), coins.end());
-        dp.resize(amount+1 ,vector<int>(coins.size()+1 , -1));
-        return solve(coins, amount, 0);
+    int N = coins.size();
+    vector<vector<int>> dp(N , vector<int> (amount+1 , -1));
+    return solve(coins , amount ,N-1  , dp);
     }
 };
