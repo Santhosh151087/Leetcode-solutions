@@ -16,19 +16,19 @@ public:
     }
     int lengthOfLIS(vector<int>& nums) {
         int N = nums.size();
-        vector<int> prev(N , 0) , cur(N ,0);
-        dp.assign(N , vector<int>(N+1 ,-1));
-        // for(int ind=N-1;ind>=0;ind--){
-        //     for(int prevind = N-1;prevind>=-1;prevind--){
-
-        //         if(prevind==-1 || nums[prevind] < nums[ind]){
-        //             dp[prevind+1] =1+ max(dp[ind])
-        //         }
+        vector<int> next(N+1 , 0) , dp(N+1 ,0);
+        // dp.assign(N , vector<int>(N+1 ,0));
+        for(int ind=N-1;ind>=0;ind--){
+            for(int prevind = ind-1;prevind>=-1;prevind--){
+                dp[prevind+1] = next[prevind+1];
+                if(prevind==-1 || nums[prevind] < nums[ind]){   
+                    dp[prevind+1] = max( dp[prevind+1]  ,1+next[ind+1]);
+                }
                 
-        //     }
-        //     prev = cur;
-        // }
-        // return cur[0];
-        return  solve(nums , 0 , -1);
+            }
+            next = dp;
+        }
+        return dp[0];
+        // return  solve(nums , 0 , -1);
     }
 };
