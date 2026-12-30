@@ -19,11 +19,12 @@ public:
         vector<int> prev(N , 0) , cur(N ,0);
         dp.assign(N , vector<int>(N+1 ,-1));
         // for(int ind=N-1;ind>=0;ind--){
-        //     for(int ele=0;ele<N;ele++){
-        //         cur[ele] = prev[ele];
-        //         if(nums[ele] < nums[ind]){
-        //             cur[ele] = max(cur[ele] , 1+ prev[ind]);
+        //     for(int prevind = N-1;prevind>=-1;prevind--){
+
+        //         if(prevind==-1 || nums[prevind] < nums[ind]){
+        //             dp[prevind+1] =1+ max(dp[ind])
         //         }
+                
         //     }
         //     prev = cur;
         // }
