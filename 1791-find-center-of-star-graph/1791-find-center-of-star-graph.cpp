@@ -6,11 +6,12 @@ public:
         for(auto edge : edges){
             connected[edge[0]]++;
             connected[edge[1]]++;
+            if(connected[edge[0]]==N-1)
+            return edge[0];
+            if(connected[edge[1]]==N-1)
+            return edge[1];
         }
-        for(int i=1;i<=N;i++){
-            if(connected[i]==N-1)
-            return i;
-        }
+        
         return 0;
     }
 };
