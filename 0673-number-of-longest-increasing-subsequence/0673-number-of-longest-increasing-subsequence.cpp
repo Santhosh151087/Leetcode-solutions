@@ -18,7 +18,7 @@ public:
             }
             if(dp[ind]==1)
             cnt[ind] = 1;
-            cout<<dp[ind]<<" "<<cnt[ind]<<endl;
+            // cout<<dp[ind]<<" "<<cnt[ind]<<endl;
         }
         for(int ind = 0; ind < N; ind++){
                 if(maxdp <= dp[ind]){
